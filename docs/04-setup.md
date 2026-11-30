@@ -17,3 +17,18 @@
 
 ### Screenshot
 ![Versions](../screenshots/01-versions.png)
+
+## Step 3: Create the Next.js project
+**Date:** 2026-11-30
+
+### Command
+`npx create-next-app@latest temp-app` (TypeScript, ESLint, Tailwind, src directory, App Router)
+
+### Why a temp folder
+The repo already contained docs and a README, so I generated the app in a subfolder and moved the files up.
+
+### Result
+`npm run dev` shows the default Next.js page at localhost:3000.
+
+### Screenshot
+![Next.js running](../screenshots/02-nextjs-running.png)
