@@ -48,3 +48,6 @@ The repo already contained docs and a README, so I generated the app in a subfol
 - Created a reusable `PageHeader` component
 - Built About, Teams, Fixtures, News, Gallery, Sponsors and Contact pages with placeholder content
 - Learned: in the Next.js App Router, a folder with a `page.tsx` becomes a route
+
+## Step 6: Database nd Backend
+- created the Supabase project, ran the schema SQL, enabled RLS, connected with .env.local, and built a live fixtures page.
