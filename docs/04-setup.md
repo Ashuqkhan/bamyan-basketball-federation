@@ -43,3 +43,8 @@ The repo already contained docs and a README, so I generated the app in a subfol
 
 ![Desktop](../screenshots/03-layout-desktop.png)
 ![Mobile](../screenshots/03-layout-mobile.png)
+
+## Step 5: Inner pages
+- Created a reusable `PageHeader` component
+- Built About, Teams, Fixtures, News, Gallery, Sponsors and Contact pages with placeholder content
+- Learned: in the Next.js App Router, a folder with a `page.tsx` becomes a route
