@@ -32,3 +32,14 @@ The repo already contained docs and a README, so I generated the app in a subfol
 
 ### Screenshot
 ![Next.js running](../screenshots/02-nextjs-running.png)
+
+## Step 4: Layout and branding
+**Date:** (today's date)
+
+- Defined the color palette in `globals.css` using Tailwind v4 `@theme`
+- Loaded Inter and Noto Naskh Arabic with `next/font/google`
+- Built `Logo`, `Navbar` (with mobile menu) and `Footer` components
+- Added a temporary hero section on the home page
+
+![Desktop](../screenshots/03-layout-desktop.png)
+![Mobile](../screenshots/03-layout-mobile.png)
