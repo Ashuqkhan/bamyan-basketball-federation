@@ -1,22 +1,63 @@
 import PageHeader from "@/components/PageHeader";
+import { supabase } from "@/lib/supabase";
 
-const teams = [
-  { name: "Men's Team", description: "Senior men's squad competing in provincial and national events." },
-  { name: "Women's Team", description: "Senior women's squad representing Bamyan." },
-  { name: "Youth Teams", description: "Development programs for young players." },
-];
+export const revalidate = 60;
 
-export default function TeamsPage() {
+type Team = {
+  id: string;
+  name_en: string;
+  category: "men" | "women" | "youth";
+  players: { id: string; full_name: string; jersey_number: number | null; position: string | null }[];
+};
+
+const sections = [
+  { key: "men", label: "Men's Teams" },
+  { key: "women", label: "Women's Teams" },
+  { key: "youth", label: "Youth Teams" },
+] as const;
+
+export default async function TeamsPage() {
+  const { data, error } = await supabase
+    .from("teams")
+    .select("id, name_en, category, players(id, full_name, jersey_number, position)")
+    .order("name_en");
+
+  const teams = (data ?? []) as unknown as Team[];
+
   return (
     <>
       <PageHeader title="Teams" subtitle="Meet the players and squads of Bamyan basketball." />
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-3">
-        {teams.map((t) => (
-          <div key={t.name} className="rounded-lg bg-sand/50 p-6">
-            <h2 className="text-xl font-bold text-lake">{t.name}</h2>
-            <p className="mt-2 text-night/80">{t.description}</p>
-          </div>
-        ))}
+      <div className="mx-auto max-w-6xl space-y-12 px-4 py-12">
+        {error && <p className="text-red-600">Could not load teams.</p>}
+        {sections.map((s) => {
+          const list = teams.filter((t) => t.category === s.key);
+          if (list.length === 0) return null;
+          return (
+            <section key={s.key}>
+              <h2 className="mb-4 text-2xl font-bold text-lake">{s.label}</h2>
+              <div className="grid gap-6 md:grid-cols-3">
+                {list.map((t) => (
+                  <div key={t.id} className="rounded-lg bg-sand/50 p-6">
+                    <h3 className="text-xl font-bold text-lake">{t.name_en}</h3>
+                    {t.players.length === 0 ? (
+                      <p className="mt-2 text-sm text-night/60">Roster coming soon.</p>
+                    ) : (
+                      <ul className="mt-3 space-y-1 text-sm">
+                        {t.players.map((p) => (
+                          <li key={p.id}>
+                            <span className="font-semibold text-hoop">#{p.jersey_number ?? "-"}</span>{" "}
+                            {p.full_name}
+                            {p.position && <span className="text-night/60"> · {p.position}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </>
   );

@@ -51,3 +51,9 @@ The repo already contained docs and a README, so I generated the app in a subfol
 
 ## Step 6: Database nd Backend
 - created the Supabase project, ran the schema SQL, enabled RLS, connected with .env.local, and built a live fixtures page.
+
+## Step 7: News and Teams from the database
+- Teams page groups teams by category and lists players using a nested Supabase query
+- News list and dynamic `news/[slug]` detail page, with `generateMetadata` for page titles
+- Verified RLS: unpublished posts return 404
+- Learned: dynamic routes, `notFound()`, `await params`
