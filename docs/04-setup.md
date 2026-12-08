@@ -57,3 +57,10 @@ The repo already contained docs and a README, so I generated the app in a subfol
 - News list and dynamic `news/[slug]` detail page, with `generateMetadata` for page titles
 - Verified RLS: unpublished posts return 404
 - Learned: dynamic routes, `notFound()`, `await params`
+
+## Step 8: Admin login and dashboard
+- Supabase Auth with public sign-ups disabled; admins listed in an `admins` table
+- `is_admin()` database function plus RLS policies so only admins can write
+- Server-side client (`@supabase/ssr`) and a `proxy.ts` that refreshes the session for /admin
+- Login page, dashboard to add and delete news, logout
+- Every server action re-checks admin status on the server
