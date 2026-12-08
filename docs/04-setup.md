@@ -64,3 +64,10 @@ The repo already contained docs and a README, so I generated the app in a subfol
 - Server-side client (`@supabase/ssr`) and a `proxy.ts` that refreshes the session for /admin
 - Login page, dashboard to add and delete news, logout
 - Every server action re-checks admin status on the server
+
+## Step 9: Admin sections
+- Shared helpers: `requireAdmin`, safe image upload (type and size checks, random file names), Kabul time conversion
+- Admin pages: Fixtures (add, edit, scores, status, delete), Teams & Players (with photo upload), Gallery
+- Supabase Storage bucket `photos` (public read, admin-only write via policies)
+- Public Gallery page and player photos now load from the database
+- Learned: Next.js server actions have a 1 MB default body limit; raised to 4 MB for photos

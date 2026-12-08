@@ -1,3 +1,4 @@
+
 import PageHeader from "@/components/PageHeader";
 import { supabase } from "@/lib/supabase";
 
@@ -26,21 +27,43 @@ export default async function FixturesPage() {
 
   return (
     <>
-      <PageHeader title="Fixtures & Results" subtitle="Upcoming games, scores and standings." />
+      <PageHeader
+        title="Fixtures & Results"
+        subtitle="Upcoming games, scores and standings."
+      />
+
       <div className="mx-auto max-w-6xl px-4 py-12">
-        {error && <p className="text-red-600">Could not load fixtures.</p>}
-        {!error && matches.length === 0 && <p className="text-night/70">No matches scheduled yet.</p>}
+        {error && (
+          <p className="text-red-600">Could not load fixtures.</p>
+        )}
+
+        {!error && matches.length === 0 && (
+          <p className="text-night/70">No matches scheduled yet.</p>
+        )}
+
         <ul className="space-y-4">
           {matches.map((m) => (
-            <li key={m.id} className="rounded-lg border border-sand p-4">
+            <li
+              key={m.id}
+              className="rounded-lg border border-sand p-4"
+            >
               <p className="text-lg font-bold text-lake">
                 {m.home?.name_en} vs {m.away?.name_en}
               </p>
+
               <p className="text-sm text-night/70">
-                {new Date(m.match_date).toLocaleString("en-GB")} · {m.venue} · {m.status}
+                {new Date(m.match_date).toLocaleString("en-GB", {
+                  timeZone: "Asia/Kabul",
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                })}{" "}
+                · {m.venue} · {m.status}
               </p>
+
               {m.status === "finished" && (
-                <p className="mt-1 font-semibold">{m.home_score} - {m.away_score}</p>
+                <p className="mt-1 font-semibold">
+                  {m.home_score} - {m.away_score}
+                </p>
               )}
             </li>
           ))}
