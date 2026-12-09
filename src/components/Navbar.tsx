@@ -12,6 +12,7 @@ const links = [
   { href: "/gallery", label: "Gallery" },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/contact", label: "Contact" },
+  { href: "/register", label: "Register" },
 ];
 
 export default function Navbar() {

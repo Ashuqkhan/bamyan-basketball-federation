@@ -6,6 +6,7 @@ const links = [
   { href: "/admin/fixtures", label: "Fixtures" },
   { href: "/admin/teams", label: "Teams & Players" },
   { href: "/admin/gallery", label: "Gallery" },
+  { href: "/admin/inbox", label: "Inbox" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

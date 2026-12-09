@@ -71,3 +71,9 @@ The repo already contained docs and a README, so I generated the app in a subfol
 - Supabase Storage bucket `photos` (public read, admin-only write via policies)
 - Public Gallery page and player photos now load from the database
 - Learned: Next.js server actions have a 1 MB default body limit; raised to 4 MB for photos
+
+## Step 10: Forms and inbox
+- Contact/sponsorship and registration forms using server actions
+- Validation on the server, a honeypot field against bots, and size limits enforced by database constraints
+- Registration policy forces status "pending"; visitors can insert but never read
+- Admin inbox to read messages, update registration status and delete
