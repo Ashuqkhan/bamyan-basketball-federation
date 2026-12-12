@@ -65,7 +65,7 @@ The repo already contained docs and a README, so I generated the app in a subfol
 - Login page, dashboard to add and delete news, logout
 - Every server action re-checks admin status on the server
 ![Admin](../screenshots/07-admin.png)
-![Fixture](../screenshots/09-admin-section.png)
+![Fixture](../screenshots/09-admin-sections.png)
 
 
 ## Step 9: Admin sections
