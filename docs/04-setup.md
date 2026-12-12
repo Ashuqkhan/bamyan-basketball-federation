@@ -34,7 +34,7 @@ The repo already contained docs and a README, so I generated the app in a subfol
 ![Next.js running](../screenshots/02-nextjs-running.png)
 
 ## Step 4: Layout and branding
-**Date:** (today's date)
+
 
 - Defined the color palette in `globals.css` using Tailwind v4 `@theme`
 - Loaded Inter and Noto Naskh Arabic with `next/font/google`
@@ -64,6 +64,9 @@ The repo already contained docs and a README, so I generated the app in a subfol
 - Server-side client (`@supabase/ssr`) and a `proxy.ts` that refreshes the session for /admin
 - Login page, dashboard to add and delete news, logout
 - Every server action re-checks admin status on the server
+![Admin](../screenshots/07-admin.png)
+![Fixture](../screenshots/09-admin-section.png)
+
 
 ## Step 9: Admin sections
 - Shared helpers: `requireAdmin`, safe image upload (type and size checks, random file names), Kabul time conversion
